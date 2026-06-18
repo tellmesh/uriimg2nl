@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uriimg2nl"
+version = "0.1.2"
+description = "img2nl:// URI capability pack — screen capture, UI targets, click (eyes for KVM-URI)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  "uricontrol>=0.1.8",
+]
+
+[project.optional-dependencies]
+real = ["img2nl[analyze]>=0.1.0"]
+dev = ["pytest>=8.0", "uricontrol>=0.1.8"]
+
+[tool.uv.sources]
+uricontrol = { path = "../uricontrol", editable = true }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["uriimg2nl*"]
+
+[tool.setuptools.package-data]
+uriimg2nl = ["manifest.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

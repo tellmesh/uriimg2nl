@@ -1,0 +1,25 @@
+id: uriimg2nl
+version: 1
+scheme: img2nl
+description: Screen capture + UI target detection via img2nl (KVM eyes).
+uri_patterns:
+  - pattern: img2nl://{host}/screen/command/capture-click
+    kind: command
+    operation: img2nl.screen.capture_click
+    side_effects: true
+    approval: required
+  - pattern: img2nl://{host}/image/latest/command/click
+    kind: command
+    operation: img2nl.image.click
+    side_effects: true
+    approval: required
+  - pattern: img2nl://{host}/image/latest/query/targets
+    kind: query
+    operation: img2nl.image.targets
+    side_effects: false
+    approval: not_required
+handlers:
+  python:
+    img2nl.screen.capture_click: python://uriimg2nl.handlers:capture_click
+    img2nl.image.click: python://uriimg2nl.handlers:click_latest
+    img2nl.image.targets: python://uriimg2nl.handlers:targets_latest
